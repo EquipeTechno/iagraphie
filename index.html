@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Générateur d'IAgraphie | Cégep Gérald-Godin</title>
     <script type="module" crossorigin src="assets/app-main.js"></script>
     <link rel="stylesheet" crossorigin href="assets/app-styles.css">
-    <link rel="icon" type="image/svg+xml" href="https://upload.wikimedia.org/wikipedia/fr/7/73/Logo-C%C3%A9gep_G%C3%A9rald-Godin.svg">
+    <link rel="icon" type="image/svg+xml" href="assets/cegep-gerald-godin.svg">
     <style>
       :root {
         --gg-bg: #f3efe7;
@@ -15,6 +15,7 @@
         --gg-card: #fffdf7;
         --gg-border: #d9cbb8;
         --gg-accent: #00a7da;
+        --gg-action: #00698c;
         --gg-accent-2: #f2b705;
         --gg-shadow: 0 12px 30px rgba(27, 26, 23, 0.12);
       }
@@ -26,8 +27,21 @@
         --gg-card: #1f1b16;
         --gg-border: #3a2f24;
         --gg-accent: #f2b705;
+        --gg-action: #f2b705;
         --gg-accent-2: #00a7da;
         --gg-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      }
+
+      html[data-theme="dark"] #root .bg-white.p-8 {
+        --gg-card: #f3efe7;
+        --gg-ink: #1b1a17;
+        --gg-muted: #6b5e53;
+        --gg-border: #d9cbb8;
+        --gg-accent: #00a7da;
+        --gg-action: #00698c;
+        --gg-accent-2: #f2b705;
+        background-color: #f3efe7;
+        color: #1b1a17;
       }
 
       body {
@@ -106,11 +120,11 @@
       .text-amber-600,
       .text-yellow-600,
       .text-yellow-800 {
-        color: var(--gg-accent);
+        color: var(--gg-action);
       }
 
       .bg-indigo-600 {
-        background-color: var(--gg-accent);
+        background-color: var(--gg-action);
       }
 
       .hover\:bg-indigo-700:hover {
@@ -236,7 +250,7 @@
 
       #theme-toggle:hover {
         border-color: var(--gg-accent);
-        color: var(--gg-accent);
+        color: var(--gg-action);
       }
 
       #lang-toggle {
@@ -255,7 +269,7 @@
 
       #lang-toggle:hover {
         border-color: var(--gg-accent);
-        color: var(--gg-accent);
+        color: var(--gg-action);
       }
 
       .gg-word-logo {
@@ -308,12 +322,12 @@
       }
 
       #gg-credit a {
-        color: var(--gg-accent);
+        color: var(--gg-action);
         text-decoration: underline;
       }
 
       .bg-amber-50 a {
-        color: var(--gg-accent);
+        color: var(--gg-action);
         text-decoration: underline;
       }
 
@@ -336,7 +350,7 @@
       }
 
       #gg-support a {
-        color: var(--gg-accent);
+        color: var(--gg-action);
         text-decoration: underline;
       }
 
@@ -372,7 +386,7 @@
   <body>
     <img
       id="gg-logo"
-      src="https://upload.wikimedia.org/wikipedia/fr/7/73/Logo-C%C3%A9gep_G%C3%A9rald-Godin.svg"
+      src="assets/cegep-gerald-godin.svg"
       alt="Logo Cégep Gérald-Godin"
     />
     <div id="root"></div>
@@ -411,8 +425,8 @@
     </script>
     <script>
       (function () {
-        var LANGS = ["fr", "en", "es", "it"];
-        var LABELS = { fr: "FR", en: "EN", es: "ES", it: "IT" };
+        var LANGS = ["fr", "en", "es", "it", "de"];
+        var LABELS = { fr: "FR", en: "EN", es: "ES", it: "IT", de: "DE" };
         var storageKey = "gg-lang";
         var lang = localStorage.getItem(storageKey) || "fr";
 
@@ -431,6 +445,7 @@
             "Je certifie n'avoir utilisé aucun outil d'intelligence artificielle pour la réalisation de ce travail.": "Je certifie n'avoir utilisé aucun outil d'intelligence artificielle pour la réalisation de ce travail.",
             "Usage déclaré (IAgraphie)": "Usage déclaré (IAgraphie)",
             "J'ai utilisé les outils suivants pour soutenir mon travail:": "J'ai utilisé les outils suivants pour soutenir mon travail:",
+            "J'ai utilisé les outils suivants pour soutenir mon travail :": "J'ai utilisé les outils suivants pour soutenir mon travail :",
             "Outil": "Outil",
             "Nature de la contribution": "Nature de la contribution",
             "Précisions / Prompt": "Précisions / Prompt",
@@ -454,6 +469,7 @@
             "Je certifie n'avoir utilisé aucun outil d'intelligence artificielle pour la réalisation de ce travail.": "I certify that I did not use any artificial intelligence tools to complete this work.",
             "Usage déclaré (IAgraphie)": "Declared use (IAgraphie)",
             "J'ai utilisé les outils suivants pour soutenir mon travail:": "I used the following tools to support my work:",
+            "J'ai utilisé les outils suivants pour soutenir mon travail :": "I used the following tools to support my work:",
             "Outil": "Tool",
             "Nature de la contribution": "Nature of the contribution",
             "Précisions / Prompt": "Details / Prompt",
@@ -477,6 +493,7 @@
             "Je certifie n'avoir utilisé aucun outil d'intelligence artificielle pour la réalisation de ce travail.": "Certifico que no utilicé ninguna herramienta de inteligencia artificial para la realización de este trabajo.",
             "Usage déclaré (IAgraphie)": "Uso declarado (IAgraphie)",
             "J'ai utilisé les outils suivants pour soutenir mon travail:": "He utilizado las siguientes herramientas para apoyar mi trabajo:",
+            "J'ai utilisé les outils suivants pour soutenir mon travail :": "He utilizado las siguientes herramientas para apoyar mi trabajo:",
             "Outil": "Herramienta",
             "Nature de la contribution": "Naturaleza de la contribución",
             "Précisions / Prompt": "Detalles / Prompt",
@@ -500,6 +517,7 @@
             "Je certifie n'avoir utilisé aucun outil d'intelligence artificielle pour la réalisation de ce travail.": "Dichiaro di non aver utilizzato strumenti di intelligenza artificiale per la realizzazione di questo lavoro.",
             "Usage déclaré (IAgraphie)": "Uso dichiarato (IAgraphie)",
             "J'ai utilisé les outils suivants pour soutenir mon travail:": "Ho utilizzato i seguenti strumenti per supportare il mio lavoro:",
+            "J'ai utilisé les outils suivants pour soutenir mon travail :": "Ho utilizzato i seguenti strumenti per supportare il mio lavoro:",
             "Outil": "Strumento",
             "Nature de la contribution": "Natura del contributo",
             "Précisions / Prompt": "Dettagli / Prompt",
@@ -508,6 +526,30 @@
             "Date": "Data",
             "Non spécifié": "Non specificato",
             "DÉCLARATION IAGRAPHIE": "DICHIARAZIONE IAGRAPHIE"
+          },
+          de: {
+            "Déclaration d'intégrité intellectuelle": "Erklärung zur akademischen Integrität",
+            "DÉCLARATION D'INTÉGRITÉ INTELLECTUELLE": "ERKLÄRUNG ZUR AKADEMISCHEN INTEGRITÄT",
+            "Je, soussigné(e) ": "Ich, die/der Unterzeichnende, ",
+            ", atteste que le travail remis dans le cadre du cours ": " bestätige, dass die im Rahmen des Kurses eingereichte Arbeit ",
+            " est le fruit de ma propre réflexion, rédaction et qu'il respecte les règles de l'intégrité intellectuelle du Cégep.": " das Ergebnis meiner eigenen Überlegungen und Ausarbeitung ist und den Regeln zur akademischen Integrität des Cégep entspricht.",
+            "J'ai identifié et cité toutes les sources documentaires utilisées dans la ": "Ich habe alle verwendeten Quellen im ",
+            "Bibliographie": "Literaturverzeichnis",
+            "J'ai fait preuve de transparence quant à l'usage d'outils numériques (voir section IAgraphie ci-dessous).": "Ich habe die verwendeten digitalen Werkzeuge transparent angegeben (siehe IAgraphie-Erklärung unten).",
+            "Déclaration IAgraphie": "IAgraphie-Erklärung",
+            "Aucune assistance d'IA générative": "Keine Unterstützung durch generative KI",
+            "Je certifie n'avoir utilisé aucun outil d'intelligence artificielle pour la réalisation de ce travail.": "Ich bestätige, dass ich für diese Arbeit keine Werkzeuge der künstlichen Intelligenz verwendet habe.",
+            "Usage déclaré (IAgraphie)": "Angegebene Nutzung (IAgraphie)",
+            "J'ai utilisé les outils suivants pour soutenir mon travail:": "Ich habe die folgenden Werkzeuge zur Unterstützung meiner Arbeit verwendet:",
+            "J'ai utilisé les outils suivants pour soutenir mon travail :": "Ich habe die folgenden Werkzeuge zur Unterstützung meiner Arbeit verwendet:",
+            "Outil": "Werkzeug",
+            "Nature de la contribution": "Art des Beitrags",
+            "Précisions / Prompt": "Details / Prompt",
+            "Signature de l'étudiant(e)": "Unterschrift der/des Studierenden",
+            "Signature": "Unterschrift",
+            "Date": "Datum",
+            "Non spécifié": "Nicht angegeben",
+            "DÉCLARATION IAGRAPHIE": "IAGRAPHIE-ERKLÄRUNG"
           }
         };
 
@@ -537,6 +579,7 @@
         function applyLang() {
           var map = TEXT[lang] || TEXT.fr;
           document.documentElement.setAttribute("data-lang", lang);
+          document.documentElement.setAttribute("lang", lang);
           var nodes = getPreviewNodes();
           nodes.forEach(function (n) { translateNode(n, map); });
           if (button) {
@@ -656,7 +699,7 @@
                 var wordLogo = document.createElement("img");
                 wordLogo.className = "gg-word-logo";
                 wordLogo.alt = "Word";
-                wordLogo.src = "https://upload.wikimedia.org/wikipedia/commons/e/e8/Microsoft_Office_Word_%282025%E2%80%93present%29.svg";
+                wordLogo.src = "assets/word-logo.svg";
                 copyButton.appendChild(wordLogo);
               }
 
@@ -673,18 +716,30 @@
 
               if (!copyButton.dataset.ggBound) {
                 copyButton.dataset.ggBound = "1";
-                copyButton.addEventListener("click", function () {
+                copyButton.addEventListener("click", function (event) {
                   var nameInput = document.querySelector('input[name="studentName"]');
                   var courseInput = document.querySelector('input[name="courseCode"]');
                   var dateInput = document.querySelector('input[name="date"]');
+                  var missingFields = [];
                   if (nameInput) {
-                    nameInput.classList.toggle("gg-missing", !nameInput.value.trim());
+                    var missingName = !nameInput.value.trim();
+                    nameInput.classList.toggle("gg-missing", missingName);
+                    if (missingName) missingFields.push("nom complet");
                   }
                   if (courseInput) {
-                    courseInput.classList.toggle("gg-missing", !courseInput.value.trim());
+                    var missingCourse = !courseInput.value.trim();
+                    courseInput.classList.toggle("gg-missing", missingCourse);
+                    if (missingCourse) missingFields.push("cours-groupe");
                   }
                   if (dateInput) {
-                    dateInput.classList.toggle("gg-missing", !dateInput.value.trim());
+                    var missingDate = !dateInput.value.trim();
+                    dateInput.classList.toggle("gg-missing", missingDate);
+                    if (missingDate) missingFields.push("date");
+                  }
+                  if (missingFields.length) {
+                    event.stopPropagation();
+                    showToast("À compléter : " + missingFields.join(", ") + ".");
+                    return;
                   }
                   showToast("Copié dans le presse-papiers.");
                 });
